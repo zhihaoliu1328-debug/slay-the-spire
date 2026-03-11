@@ -1,0 +1,68 @@
+@import "tailwindcss";
+
+@theme {
+  --color-primary: #050d1a;
+  --color-secondary: #00d4ff;
+  --color-text: #e2eef7;
+  --color-ironclad: #ef4444;
+  --color-silent: #22c55e;
+  --color-defect: #38bdf8;
+  --color-necrobinder: #a78bfa;
+  --color-regent: #f59e0b;
+  --breakpoint-3xl: 100rem;
+  --chart-height: 18rem;
+  --map-height: 32.4rem;
+}
+
+@layer base {
+  body {
+    min-height: 100vh;
+    background:
+      radial-gradient(circle at 10% 0%, rgb(0 212 255 / 0.14), transparent 34%),
+      radial-gradient(circle at 90% 8%, rgb(0 212 255 / 0.08), transparent 28%),
+      radial-gradient(
+        circle at 92% 100%,
+        rgb(0 212 255 / 0.1),
+        transparent 36%
+      ),
+      var(--color-primary);
+    background-repeat: no-repeat;
+    background-attachment: fixed, fixed, fixed;
+    background-size:
+      100% 100vh,
+      100% 100vh,
+      100% 100vh;
+    color: var(--color-text);
+  }
+
+  .chart-frame {
+    position: relative;
+    height: var(--chart-height);
+  }
+
+  .chart-canvas {
+    display: block;
+    width: 100% !important;
+    height: 100% !important;
+  }
+
+  .map-canvas {
+    width: 100%;
+    height: var(--map-height);
+  }
+
+  .character-map-popup .maplibregl-popup-content {
+    background-color: var(--color-primary);
+    color: var(--color-text);
+    border: 1px solid
+      color-mix(in oklab, var(--color-secondary) 40%, transparent);
+    border-radius: 0.75rem;
+    box-shadow: 0 10px 24px rgb(0 0 0 / 0.35);
+    padding: 0.75rem;
+  }
+
+  .character-map-popup .maplibregl-popup-tip {
+    border-top-color: var(--color-primary);
+    border-bottom-color: var(--color-primary);
+  }
+}

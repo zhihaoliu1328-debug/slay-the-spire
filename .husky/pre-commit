@@ -1,0 +1,4 @@
+#!/usr/bin/env sh
+npm run format:write
+git update-index --again
+npm run lint
